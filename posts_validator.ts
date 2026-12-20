@@ -237,7 +237,8 @@ export interface EngagementScoreSummary {
 
 const URL_REGEX = /\bhttps?:\/\/[^\s<>()]+/gi;
 const MAKEFUN_HOST_REGEX = /^([a-z0-9-]+\.)*make\.fun$/i;
-const MAKEFUN_WORD_REGEX = /(^|[^a-z0-9.-])make\.fun($|[^a-z0-9.-])/i;
+const MAKEFUN_WORD_REGEX = /(^|[^a-z0-9.-])make\.fun(?=$|[^a-z0-9.-]|\.(?![a-z0-9]))/i;
+const MAKEFUN_WORD_STRIP_REGEX = /(^|[^a-z0-9.-])make\.fun(?=$|[^a-z0-9.-]|\.(?![a-z0-9]))/gi;
 const MAKEFUN_TAG_REGEX = /(^|[^a-z0-9_])@makefunai($|[^a-z0-9_])/i;
 const PLAY_CODE_REGEX = /\bmakefun-[a-z]+-[a-z]+-[a-z]+\b/gi;
 const MENTION_REGEX = /(^|[^a-z0-9_])@[a-z0-9_]+/gi;
@@ -284,7 +285,7 @@ export function normalizeOwnWords(text: string): string {
   const withoutUrls = text.replace(URL_REGEX, ' ');
   const withoutCodes = withoutUrls.replace(PLAY_CODE_REGEX, ' ');
   const withoutMentions = withoutCodes.replace(MENTION_REGEX, '$1 ');
-  const withoutBrand = withoutMentions.replace(/(^|[^a-z0-9.-])make\.fun(?=$|[^a-z0-9.-])/gi, '$1 ');
+  const withoutBrand = withoutMentions.replace(MAKEFUN_WORD_STRIP_REGEX, '$1 ');
   const lettersAndDigits = withoutBrand
     .normalize('NFKC')
     .toLowerCase()
